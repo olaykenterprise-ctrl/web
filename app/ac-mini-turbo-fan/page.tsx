@@ -8,6 +8,8 @@ const PACKAGES = [
     title: "Buy 1 and get 1 FREE Atomizer",
     oldPrice: "₦35,500",
     newPrice: "₦26,000",
+    amount: 26000,
+    qty: 1,
     selectValue: "Buy 1pcs (AC Turbo Fan) + free mini Atomizer + free delivery= #26,000",
     features: [
       "1 Mini AC Turbo Fan",
@@ -22,6 +24,8 @@ const PACKAGES = [
     title: "Buy 2 and get 2 FREE Atomizer",
     oldPrice: "₦71,000",
     newPrice: "₦48,000",
+    amount: 48000,
+    qty: 2,
     selectValue: "Buy 2pcs (AC Turbo Fan) + free mini Atomizer + free delivery= #48,000",
     features: [
       "2 Mini AC Turbo Fans",
@@ -36,6 +40,8 @@ const PACKAGES = [
     title: "Buy 3 and get 3 FREE Atomizer",
     oldPrice: "₦105,500",
     newPrice: "₦70,000",
+    amount: 70000,
+    qty: 3,
     selectValue: "Buy 3pcs (AC Turbo Fan) + free mini Atomizer + free delivery= #70,000",
     features: [
       "3 Mini AC Turbo Fan",
@@ -78,6 +84,8 @@ export default function AcMiniTurboFanPage() {
   const [selectedPackage, setSelectedPackage] = useState(PACKAGES[0].selectValue);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -97,9 +105,47 @@ export default function AcMiniTurboFanPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const pkg = PACKAGES.find((p) => p.selectValue === selectedPackage) || PACKAGES[0];
+    const phoneCombined = formData.whatsapp
+      ? `${formData.phone} (WhatsApp: ${formData.whatsapp})`
+      : formData.phone;
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: formData.fullName,
+          customerEmail: formData.email || "",
+          customerPhone: phoneCombined,
+          amount: pkg.amount,
+          items: [
+            {
+              name: `AC Mini Turbo Fan - ${pkg.title}`,
+              quantity: pkg.qty,
+              price: pkg.amount,
+            },
+          ],
+          shippingAddress: `${formData.address}, ${formData.cityState}`,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to submit order. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Failed to submit order.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -662,19 +708,26 @@ export default function AcMiniTurboFanPage() {
                 </select>
               </div>
 
+              {submitError && (
+                <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+                  {submitError}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg transition cursor-pointer"
+                disabled={submitting}
+                className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg transition cursor-pointer"
               >
-                Submit
+                {submitting ? "Submitting..." : "Submit"}
               </button>
             </form>
           )}
 
           <p className="text-center font-bold text-gray-800 mt-6">
             For bulk orders/further enquiries please call{" "}
-            <a href="tel:07065334491" className="text-green-700 underline">
-              07065334491
+            <a href="tel:07012367611" className="text-green-700 underline">
+              07012367611
             </a>
           </p>
         </div>
