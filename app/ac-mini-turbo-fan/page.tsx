@@ -476,41 +476,6 @@ export default function AcMiniTurboFanPage() {
         </div>
       </section>
 
-      {/* Free Gift */}
-      <section className="bg-amber-50 py-14 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">
-            If You Order Now You Get This Free Gift
-          </h2>
-          <p className="text-gray-700 max-w-2xl mx-auto mb-8">
-            You get this FREE pocket size atomizer so you can also carry your favorite perfume
-            anywhere you go, that way you can stay smelling nice and rich all day!
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <img
-              src="/ac-mini-turbo-fan/atomizer-free-gift.avif"
-              alt="Free Atomizer Gift"
-              className="rounded-xl shadow-md w-full h-52 object-cover"
-            />
-            <img
-              src="/ac-mini-turbo-fan/atomizer-free-gift-2.avif"
-              alt="Free Atomizer Gift 2"
-              className="rounded-xl shadow-md w-full h-52 object-cover"
-            />
-            <img
-              src="/ac-mini-turbo-fan/atomizer-free-gift-3.avif"
-              alt="Free Atomizer Gift 3"
-              className="rounded-xl shadow-md w-full h-52 object-cover"
-            />
-            <img
-              src="/ac-mini-turbo-fan/atomizer-free-gift-4-808x1024.avif"
-              alt="Free Atomizer Gift 4"
-              className="rounded-xl shadow-md w-full h-52 object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Guarantee */}
       <section className="max-w-4xl mx-auto px-4 py-14 text-center">
         <img
